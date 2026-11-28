@@ -98,10 +98,26 @@ Automatic reviews remain enabled as part of the normal maintainer routine.
 - Maintainers can use `/assign @user` and `/unassign @user`. Contributors can
   release their own work with `/unassign-me`. Coordinate with existing assignees
   before taking over an issue.
-- Share progress or open a linked draft PR. Inactive assignments receive a
-  reminder after four days and may be released after 14 days without progress,
-  with at least one day after the warning. A linked open PR or `📌 Pinned` protects the
-  assignment; progress comments by the assignee reset its inactivity timer.
+- Share progress or open a linked draft PR. Inactive assignments follow the
+  [inactivity timeline](#inactivity-timeline) below. A linked open PR or
+  `📌 Pinned` protects the assignment; comments by the assignee restart its
+  inactivity timer, while bot comments and other users' comments do not.
+
+### Inactivity timeline
+
+Assignments and PRs with requested changes use the same timeline:
+
+- **Day 7 without activity:** the bot sends one reminder.
+- **Day 14 without activity:** the bot takes the inactivity action: it releases
+  the assignment, or closes the PR. This also requires at least **7 days** to
+  have passed since GitHub recorded the reminder comment.
+
+The three values (7, 14 and 7) are configured centrally in the shared
+workflow's `config.json`. Day 14 is the earliest point, not a guaranteed time:
+if the reminder is delayed, the action waits until 7 days after the reminder was
+actually recorded. If the reminder cannot be sent, no action is taken. What
+counts as activity differs for [assignments](#triage-and-assignment) and
+[PRs](#linking-and-maintaining-a-pr).
 
 ### Linking and maintaining a PR
 
@@ -117,16 +133,52 @@ Only one open linked PR per issue is allowed: the earliest PR from a current
 assignee is kept and later ones close with a link to it. Both `Fixes` and `Refs`
 count, including drafts. Earlier PRs from non-assignees do not block the assignee.
 After triage and assignment, reopen the same PR if no earlier linked PR covers
-the issue. Split independent work into separate issues. These checks run when
-GitHub dispatches the workflow; closure is not synchronous with PR submission.
+the issue (see also
+[reopening a PR closed for inactivity](#reopening-a-pr-closed-for-inactivity)).
+Split independent work into separate issues. These checks run when GitHub
+dispatches the workflow; closure is not synchronous with PR submission.
 
-A PR with outstanding changes requested by a human maintainer receives a stale
-warning after three inactive days. It may close seven days after that warning
-if the author has not replied or pushed changes. PRs waiting for their first
-review are not closed. A new reply, commit, approval, dismissal of the change
-request or `📌 Pinned` protects against closure. Closing an unmerged PR releases
-its author's linked fixing-issue assignment unless another open linked PR still
-uses it or a later reassignment has occurred.
+When a human maintainer requests changes, the bot tracks whose turn it is to
+act, using the most recent request. Inactivity is measured from that request,
+not from the PR's `updated_at` time.
+
+- **Contributor's turn:** the response window starts at the request and follows
+  the [inactivity timeline](#inactivity-timeline). At day 7 the bot sends a
+  reminder and adds `status: stale`. At day 14, at least 7 days after the
+  reminder, it closes the PR.
+- **Maintainer's turn:** a push by the PR author, or a comment, inline reply or
+  review by the author after the request, moves the PR to waiting-for-review.
+  This does not claim that the findings are fixed. A PR waiting for review is
+  not closed for contributor inactivity, however long the review takes. A new
+  request for changes starts a fresh response window with its own reminder.
+
+Bot comments, other users' comments, labels and other PR updates neither restart
+the window nor count as a response. Approval, dismissal of the change request or
+`📌 Pinned` also protects against closure. PRs waiting for their first review
+are not closed. Closing an unmerged PR releases its author's linked
+fixing-issue assignment unless another open linked PR still uses it or a later
+reassignment has occurred.
+
+#### Reopening a PR closed for inactivity
+
+If the policy bot closed your PR for inactivity, you can reopen it. The bot then
+tries to restore your previous issue assignment and the `📍 Assigned` label, and
+a new response window starts. Restoration is conditional, not guaranteed. It
+happens only if:
+
+- the bot closed the PR for inactivity and you, the author, reopened it;
+- each linked issue is still open, triaged and unassigned;
+- you remain within the assignment limits;
+- no other eligible PR exists for the issue; and
+- the PR passes all other policy checks.
+
+When a PR links several issues, restoration is all or nothing: if any issue
+cannot be restored, none is. A closure gets one recovery attempt; reopening the
+PR again later does not trigger another. If restoration is not possible, the bot
+comments with the reason instead of leaving you to assume the assignment was
+restored, and the PR is closed again by the normal assignment check. In that
+case, ask a maintainer to assign you before reopening again. A PR closed by a
+person, or by the bot for another reason, is not eligible for recovery.
 
 Maintainer and bot PRs are exempt from automated issue-link checks and closure;
 this does not permit self-assignment. Repositories with issues disabled skip
