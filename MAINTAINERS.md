@@ -19,6 +19,7 @@ The following table lists the Kubescape project triagers:
 | [Khuswant Rajpurohit](https://www.linkedin.com/in/khuswant-rajpurohit-b749ba30a/) | [@khuswant18](https://github.com/khuswant18) | Independent | 2026-09-16 |
 | [Gauarv Chaudhary](https://www.linkedin.com/in/mrnobody-flex-680baa215/) | [@ANAMASGARD](https://github.com/ANAMASGARD) | Independent | 2026-09-16 |
 | [Anshul Patil](https://www.linkedin.com/in/anshul-patil-575006280/) | [@AnshulPatil2005](https://github.com/AnshulPatil2005) | Independent | 2026-09-16 |
+| [Sarthak Shreshtha](https://www.linkedin.com/in/sarthak-shreshtha/) | [@Sarthak-Shreshtha01](https://github.com/Sarthak-Shreshtha01) | Independent | 2026-12-14 |
 
 Maintainers Emeritus:
 | Name | GitHub | Organization |
