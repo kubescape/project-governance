@@ -10,7 +10,7 @@ So, [join the CNCF Slack](https://slack.cncf.io/) and then our [users](https://c
 
 ## GitHub issues
 
-We like issues when we need tracking for something, whether it is a bug or a feature request. We might ask you top open an issue for things that were raised in Slack to make sure there is a clear follow-up.
+We like issues when we need tracking for something, whether it is a bug or a feature request. We might ask you to open an issue for things that were raised in Slack to make sure there is a clear follow-up.
 
 If you open an issue, we might ask you to move it from one project to another, but it is not a big thing. In general, if you don't know which project is relevant, [open an issue here](https://github.com/kubescape/kubescape/issues/new/choose)
 
@@ -28,8 +28,8 @@ We hold [maintainer meetings](https://docs.google.com/document/d/1VfwyeYvixryyXi
 
 ## Conferences
 
-We are taking an active part in the CNCF community attending, speaking, and organizing Kubecons, KCDs and other meetups .
+We are taking an active part in the CNCF community attending, speaking, and organizing KubeCons, KCDs and other meetups.
 
-In Kubecon we always doing a project hour, having a project booth in the pavilon. Follow us to know where to meet us. We are very happy hearing your stories.
+At KubeCon we always hold a project hour and have a project booth in the pavilion. Follow us to know where to meet us. We are very happy hearing your stories.
 
 Contact us in the Slack for any kind of cooperation you have in mind!

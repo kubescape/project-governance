@@ -51,4 +51,4 @@ Kubescape does not follow a fixed release schedule. The maintainers publish a re
 
 ## Contact
 
-For any questions or issues, please contact the maintainers at [maintainers@kubescape.io](mailto:maintainers@kubescape.io).
+For any questions or issues, please contact the maintainers at [cncf-kubescape-maintainers@lists.cncf.io](mailto:cncf-kubescape-maintainers@lists.cncf.io).
