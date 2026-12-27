@@ -61,25 +61,29 @@ def update_governance_files(org_name, token, governance_files, repos):
                             )
                         except Exception as e:
                             print(f"Error creating {filename} in {repo.name} at line {sys.exc_info()[2].tb_lineno}: {str(e)}")
-                            failed_repos.append(repo.name)
+                            if repo.name not in failed_repos:
+                                failed_repos.append(repo.name)
 
                 except Exception as e:
                     print(f"Error processing {filename} in {repo.name} at line {sys.exc_info()[2].tb_lineno}: {str(e)}")
-                    failed_repos.append(repo.name)
+                    if repo.name not in failed_repos:
+                        failed_repos.append(repo.name)
                     continue
 
             # Create pull request
             if repo.name not in failed_repos:
                 pr = repo.create_pull(
                     title="Update governance files",
-                body="Automated update of organization governance files",
-                base=default_branch,
-                head=branch_name
-            )
-            print(f"Created PR #{pr.number} in {repo.name}")
-            pr_urls.append(pr.html_url)
+                    body="Automated update of organization governance files",
+                    base=default_branch,
+                    head=branch_name
+                )
+                print(f"Created PR #{pr.number} in {repo.name}")
+                pr_urls.append(pr.html_url)
         except GithubException as e:
             print(f"Error processing repo {repo.name} at line {sys.exc_info()[2].tb_lineno}: {str(e)}")
+            if repo.name not in failed_repos:
+                failed_repos.append(repo.name)
 
     return pr_urls, failed_repos
 
