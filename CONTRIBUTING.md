@@ -62,8 +62,8 @@ Contributors should pay attention to three types of labels:
 2. [open for contribution](https://github.com/orgs/kubescape/projects/4/views/4?sliceBy%5Bvalue%5D=open+for+contribution) - these are issues suitable for someone who isn't a core maintainer.
 3. [help wanted](https://github.com/orgs/kubescape/projects/4/views/5?sliceBy%5Bvalue%5D=help+wanted) - these are issues that require knowledge beyond core Kubescape functionality.
 
-Once you see an issue that you'd like to work on, please post a comment saying
-that you want to work on it and ask a maintainer to assign you after triage.
+Once you find an issue you'd like to work on, follow the
+[assignment rules](#triage-and-assignment) for that repository.
 
 ## Working on issues
 
@@ -76,26 +76,63 @@ and larger changes should be discussed with maintainers first.
 
 ### Staged adoption
 
-Merge this policy proposal first, then review the shared implementation in
-[kubescape/workflows#110](https://github.com/kubescape/workflows/pull/110).
-After that review and merge, validate the workflow in
-[kubescape/kubevuln#1270](https://github.com/kubescape/kubevuln/pull/1270).
-Keep other repositories disabled until maintainers accept the pilot.
-This proposal does not install or activate a caller workflow.
+The [assignment pilot](https://github.com/kubescape/workflows/blob/main/docs/contribution-policy.md#assignment-pilot)
+is off by default. Merging this policy leaves each repository's current rules in place.
+
+1. After governance approval, pin the shared action in `kubescape/kubevuln`
+   to a reviewed commit on the `main` branch of `kubescape/workflows`.
+   Set `assignment-pilot: 'true'` and keep the existing `CONTRIBUTION_POLICY_START`.
+2. Validate the pilot in kubevuln. Once maintainers accept the results,
+   enable it in `kubescape/kubescape` using the same commit and a separate
+   UTC value for `CONTRIBUTION_POLICY_START`.
+
+Leave `assignment-pilot` unset in all other repositories.
 Automatic reviews remain enabled as part of the normal maintainer routine.
 
 ### Triage and assignment
+
+For automated checks, **triager** means GitHub Triage access and
+**maintainer** means Write, Maintain or Admin access in that repository.
+[MAINTAINERS.md](MAINTAINERS.md) lists project roles separately.
+
+**Assignment pilot**
+
+If `CONTRIBUTION_POLICY_START` is unset or in the future, follow the
+existing process above. Once the policy is active, the default rules below
+apply unless the repository has [enabled the pilot](#staged-adoption).
+
+- Once `status: needs-triage` is removed, anyone can use `/assign-me` or
+  `/assign @user` on an unassigned issue.
+- While the label is present, only triagers and maintainers can assign
+  themselves or someone else. A successful assignment clears the label
+  unless someone has since reopened triage.
+  The same rules apply to assignments made through GitHub.
+
+The pilot sets two independent limits per contributor in each repository.
+
+- **Five active issue assignments.** The limit of two per beginner label
+  still applies. When reopening an issue would put you over either limit,
+  the bot releases your assignment if it began on or after policy activation.
+- **Five open PRs.** The check counts open PRs created since policy activation
+  in PR number order. Drafts and PRs with failing checks count. A sixth PR
+  fails the check until an earlier PR closes or merges. Exceeding the limit
+  alone does not close a PR.
+
+**Default rules without the pilot**
 
 - Wait until a maintainer removes `status: needs-triage` before starting work.
 - Ask a maintainer to assign you. **Self-assignment is not allowed**, including
   `/assign-me`, assigning yourself through GitHub, or a maintainer assigning
   themselves. Another maintainer must make the assignment. Creating the issue
-  does not allow self-assignment; a maintainer may assign its author after triage.
+  does not allow self-assignment. A maintainer can use `/assign @user` after triage.
 - Each contributor may hold at most **three active issue assignments per
   repository**. This is not an organization-wide total and not an open-PR cap.
-  At most two open assignments may carry each beginner label (`good first issue`
+
+**In all repositories**
+
+- At most two open assignments may carry each beginner label (`good first issue`
   or `good second issue`).
-- Maintainers can use `/assign @user` and `/unassign @user`. Contributors can
+- Only maintainers can use `/unassign @user`. Contributors can
   release their own work with `/unassign-me`. Coordinate with existing assignees
   before taking over an issue.
 - Share progress or open a linked draft PR. Inactive assignments follow the
@@ -129,7 +166,7 @@ for an untriaged issue is automatically closed. PRs linked to an issue not
 assigned to their author also close, including `Refs` PRs. Missing issue links
 fail the check.
 
-Only one open linked PR per issue is allowed: the earliest PR from a current
+Only one open linked PR per issue is allowed: the earliest eligible PR from a current
 assignee is kept and later ones close with a link to it. Both `Fixes` and `Refs`
 count, including drafts. Earlier PRs from non-assignees do not block the assignee.
 After triage and assignment, reopen the same PR if no earlier linked PR covers
@@ -177,11 +214,11 @@ cannot be restored, none is. A closure gets one recovery attempt; reopening the
 PR again later does not trigger another. If restoration is not possible, the bot
 comments with the reason instead of leaving you to assume the assignment was
 restored, and the PR is closed again by the normal assignment check. In that
-case, ask a maintainer to assign you before reopening again. A PR closed by a
+case, get assigned before reopening again. A PR closed by a
 person, or by the bot for another reason, is not eligible for recovery.
 
-Maintainer and bot PRs are exempt from automated issue-link checks and closure;
-this does not permit self-assignment. Repositories with issues disabled skip
+Maintainer and bot PRs are exempt from automated issue-link checks, the open
+PR limit and closure. Repositories with issues disabled skip
 issue-link and assignment requirements, but use the same requested-changes
 inactivity process. Archived repositories are not modified by rollout.
 
